@@ -1,4 +1,4 @@
-import { createServerSupabaseClient } from '@/lib/supabase/client'
+import { createServerSupabaseClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import { SidebarNav } from '@/components/layout/sidebar-nav'
 import { TopBar } from '@/components/layout/topbar'

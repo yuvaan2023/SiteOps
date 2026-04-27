@@ -1,4 +1,4 @@
-import { createServerSupabaseClient } from '@/lib/supabase/client'
+import { createServerSupabaseClient } from '@/lib/supabase/server'
 import { formatCurrency, getCurrentFY, getFYMonths } from '@/lib/utils'
 
 export default async function PLPage() {

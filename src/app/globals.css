@@ -1,21 +1,30 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-@layer base {
-  :root {
-    --font-syne: 'Syne', sans-serif;
-    --font-mono: 'DM Mono', monospace;
-    --font-serif: 'DM Serif Display', serif;
-  }
-  body { @apply text-slate-900; }
-  * { @apply border-slate-200; }
+@theme {
+  --font-sans: var(--font-syne), sans-serif;
+  --font-mono: var(--font-dm-mono), monospace;
+  --font-serif: var(--font-dm-serif), serif;
+  
+  --color-navy: #0d1b2a;
+  --color-navy-2: #1a2e45;
+  --color-brand: #1e5f99;
+  --color-brand-light: #2878c4;
+  --color-brand-faint: #e8f0fb;
+  --color-accent: #e07b2e;
+  --color-accent-light: #f5a053;
+  --color-accent-faint: #fef3e8;
 }
 
-@layer utilities {
-  .font-sans  { font-family: var(--font-syne), sans-serif; }
-  .font-mono  { font-family: var(--font-mono), monospace; }
-  .font-serif { font-family: var(--font-serif), serif; }
-  .scrollbar-hide::-webkit-scrollbar { display: none; }
-  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+@layer base {
+  body {
+    color: #0f172a;
+  }
+}
+
+@utility scrollbar-hide {
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

@@ -1,4 +1,4 @@
-import { createServerSupabaseClient } from '@/lib/supabase/client'
+import { createServerSupabaseClient } from '@/lib/supabase/server'
 import { formatCurrency, getCurrentFY, getFYMonths } from '@/lib/utils'
 import Link from 'next/link'
 
