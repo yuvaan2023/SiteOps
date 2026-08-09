@@ -6,6 +6,10 @@ import type { Organisation } from '@/types'
 
 const NAV = [
   { section: 'Main', items: [{ href: '/dashboard', icon: '📊', label: 'Dashboard' }] },
+  { section: 'Cognitive Partner', items: [
+    { href: '/dashboard/partner', icon: '🧠', label: 'Partner' },
+    { href: '/dashboard/partner/memory', icon: '🗂️', label: 'Memory' },
+  ]},
   { section: 'CRM', items: [
     { href: '/dashboard/clients', icon: '👥', label: 'Clients' },
     { href: '/dashboard/contacts', icon: '📇', label: 'Contacts' },
@@ -34,8 +38,16 @@ const NAV = [
 
 interface Props { org: Organisation | null }
 
+/** All nav hrefs, longest first — so a nested route highlights only itself. */
+const ALL_HREFS = NAV.flatMap(({ items }) => items.map((i) => i.href)).sort(
+  (a, b) => b.length - a.length,
+)
+
 export function SidebarNav({ org }: Props) {
   const pathname = usePathname()
+  const activeHref = ALL_HREFS.find(
+    (href) => pathname === href || (href !== '/dashboard' && pathname.startsWith(`${href}/`)),
+  )
 
   return (
     <aside className="w-60 bg-[#0d1b2a] flex flex-col fixed left-0 top-0 h-full z-40">
@@ -51,7 +63,7 @@ export function SidebarNav({ org }: Props) {
           <div key={section} className="mb-1">
             <div className="px-5 py-2 text-[9px] font-mono font-bold text-slate-600 uppercase tracking-[0.15em]">{section}</div>
             {items.map(({ href, icon, label }) => {
-              const active = pathname === href || (href !== '/dashboard' && pathname.startsWith(href))
+              const active = href === activeHref
               return (
                 <Link key={href} href={href}
                   className={cn(
